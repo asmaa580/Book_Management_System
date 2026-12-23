@@ -37,14 +37,7 @@ catch (mysqli_sql_exception $e)
         else 
             echo "Database error: " . $e->getMessage();
     }
-
-
-
-
-
-
-
     
-
+$stmt->close();
 $conn->close();
 ?>
