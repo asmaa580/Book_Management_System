@@ -26,7 +26,12 @@ if($result->num_rows==1)
     {
     $user=$result->fetch_assoc();
     if(password_verify($password,$user["password"]))
-        echo "login successful";
+    {    
+        session_start();
+        $_SESSION["user_id"] = $user["user_id"];
+        header("location:edit_profile.php");
+        exit();
+    }
     else
         echo "Incorrect Password";
     }

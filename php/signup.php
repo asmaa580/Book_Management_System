@@ -26,8 +26,13 @@ $stmt = $conn->prepare($sql);
 $stmt->bind_param("sssssss",$username,$email,$hashed_password,$first_name,$last_name,$phone_number,$shipping_address);
 try 
     {
-        if ($stmt->execute()) 
-            echo "Account created successfully!";
+        if ($stmt->execute())
+        {
+            session_start();
+            $_SESSION["user_id"] = $user["user_id"];
+            header("location:edit_profile.php");
+            exit();
+        }
     } 
 catch (mysqli_sql_exception $e) 
     {
@@ -37,7 +42,7 @@ catch (mysqli_sql_exception $e)
         else 
             echo "Database error: " . $e->getMessage();
     }
-    
+
 $stmt->close();
 $conn->close();
 ?>
