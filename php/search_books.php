@@ -12,7 +12,7 @@ $conn->set_charset("utf8mb4");// Set character encoding
 session_start();
 $user_id=$_SESSION["user_id"];
 
-//The ?? "" means: if the GET parameter doesn't exist, use an empty string.
+//?? "" means: if the GET parameter doesn't exist, use an empty string.
 $ISBN = $_GET["isbn"] ?? "";
 $title = $_GET["title"] ?? "";
 $category = $_GET["category"] ?? "";
@@ -71,8 +71,6 @@ $sql = "SELECT
 
 
 
-
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -119,9 +117,6 @@ $sql = "SELECT
 
         </form>
 
-
-
-
         <h2>Search Results</h2>
         <table>
             <thead>
@@ -134,6 +129,7 @@ $sql = "SELECT
                     <th>Category</th>
                     <th>Price</th>
                     <th>Availability</th>
+                    <th>Add a book</th>
                 </tr>
             </thead>
 
@@ -158,11 +154,19 @@ $sql = "SELECT
                             <td><?php echo htmlspecialchars($book["selling_price"]); ?></td>
                             <td>
                                 <?php
-                                    if ($book["stock_quantity"] > 0)
+                                    if ($book["stock_quantity"] > 0){
                                         echo "In Stock (" . $book["stock_quantity"] . ")";
+                                      }
                                     else
                                         echo "Out of Stock";
                                 ?>
+                            </td>
+                            <td>
+                                <form method="POST" action="cart.php" class="add_item">
+                                    <?php if ($book["stock_quantity"] > 0) { ?>
+                                        <button type="submit" class="add-book-btn">Add Book</button>
+                                    <?php } ?>
+                                </form>
                             </td>
                         </tr>
                     <?php
@@ -179,8 +183,8 @@ $sql = "SELECT
         </p>
 
         <p class="message">
-            Go Back to Log In or Sign Up page
-            <a href="../html/welcomepage.html">Log In Page</a>
+            Log Out
+            <a href="logout.php">Log Out Page</a>
         </p>
 
     </main>

@@ -212,14 +212,14 @@ $user = $result->fetch_assoc();
         </section>
 
 
-        <p class="message">
+         <p class="message">
             Go Back to home page
             <a href="homepage.php">Home Page</a>
         </p>
 
         <p class="message">
-            Go Back to Log In or Sign Up page
-            <a href="../html/welcomepage.html">Log In Page</a>
+            Log Out
+            <a href="logout.php">Log Out Page</a>
         </p>
 
     </main>
