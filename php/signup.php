@@ -30,6 +30,8 @@ try
         {
             session_start();
             $_SESSION["user_id"] = $user["user_id"];
+            $_SESSION["username"] = $user["username"];
+            $_SESSION["role"] = $user["role"];
             header("location:homepage.php");
             exit();
         }
