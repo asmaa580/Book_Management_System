@@ -29,8 +29,8 @@ if($result->num_rows==1)
     {    
         session_start();
         $_SESSION["user_id"] = $user["user_id"];
-        // header("location:edit_profile.php");
-        // header("location:search_books.php");
+        $_SESSION["username"] = $user["username"];
+        $_SESSION["role"] = $user["role"];
         header("location:homepage.php");
         exit();
     }
