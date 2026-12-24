@@ -45,13 +45,15 @@ $role = $_SESSION["role"];
 
     <!-- Main Content -->
     <div class="container">
+
         <h1>Welcome, <?php echo htmlspecialchars($username); ?>!</h1>
+
         <p>
-            <?php if ($role == "admin")  ?>
+            <?php if ($role == "admin") { ?>
                 Welcome to the bookstore administration system.
-            <?php  else  ?>
+            <?php } else { ?>
                 Welcome to our bookstore. Explore our collection and find your next favorite book!
-            <?php  ?>
+            <?php } ?>
         </p>
 
         <?php if ($role == "customer") { ?>
