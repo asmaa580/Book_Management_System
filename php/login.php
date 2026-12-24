@@ -30,7 +30,8 @@ if($result->num_rows==1)
         session_start();
         $_SESSION["user_id"] = $user["user_id"];
         // header("location:edit_profile.php");
-        header("location:search_books.php");
+        // header("location:search_books.php");
+        header("location:homepage.php");
         exit();
     }
     else

@@ -53,16 +53,11 @@ $sql = "SELECT
         GROUP BY Books.ISBN";
 
 
-if (isset($_GET["search"])) {
-
     $title_search = "%" . $title . "%";
     $author_search = "%" . $author . "%";
     $publisher_search = "%" . $publisher . "%";
-
     $stmt = $conn->prepare($sql);
-
-    $stmt->bind_param(
-        "ssssssssss",
+    $stmt->bind_param("ssssssssss",
         $ISBN, $ISBN,
         $title, $title_search,
         $category, $category,
@@ -71,11 +66,7 @@ if (isset($_GET["search"])) {
     );
 
     $stmt->execute();
-
     $result = $stmt->get_result();
-}
-
-
 ?>
 
 
@@ -146,63 +137,50 @@ if (isset($_GET["search"])) {
                 </tr>
             </thead>
 
-           <tbody>
+            <tbody>
+                    <?php
+                    if (!isset($_GET["search"])) 
+                        echo "<tr><td colspan='8'>Search for a book to see results.</td></tr>";
 
-<?php
+                    else if ($result->num_rows == 0) 
+                        echo "<tr><td colspan='8'>No books found.</td></tr>";
 
-if (!isset($_GET["search"])) {
+                    else {
+                        while ($book = $result->fetch_assoc()) {
+                    ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($book["ISBN"]); ?></td>
+                            <td><?php echo htmlspecialchars($book["title"]); ?></td>
+                            <td><?php echo htmlspecialchars($book["authors"] ?? ""); ?></td>
+                            <td><?php echo htmlspecialchars($book["publisher"]); ?></td>
+                            <td><?php echo htmlspecialchars($book["publication_year"]); ?></td>
+                            <td><?php echo htmlspecialchars($book["category"]); ?></td>
+                            <td><?php echo htmlspecialchars($book["selling_price"]); ?></td>
+                            <td>
+                                <?php
+                                    if ($book["stock_quantity"] > 0)
+                                        echo "In Stock (" . $book["stock_quantity"] . ")";
+                                    else
+                                        echo "Out of Stock";
+                                ?>
+                            </td>
+                        </tr>
+                    <?php
+                        }
+                    }
+                    ?>
 
-    echo "<tr><td colspan='8'>Search for a book to see results.</td></tr>";
-
-}
-else if ($result->num_rows == 0) {
-
-    echo "<tr><td colspan='8'>No books found.</td></tr>";
-
-}
-else {
-
-    while ($book = $result->fetch_assoc()) {
-
-?>
-
-    <tr>
-        <td><?php echo htmlspecialchars($book["ISBN"]); ?></td>
-
-        <td><?php echo htmlspecialchars($book["title"]); ?></td>
-
-        <td><?php echo htmlspecialchars($book["authors"] ?? ""); ?></td>
-
-        <td><?php echo htmlspecialchars($book["publisher"]); ?></td>
-
-        <td><?php echo htmlspecialchars($book["publication_year"]); ?></td>
-
-        <td><?php echo htmlspecialchars($book["category"]); ?></td>
-
-        <td><?php echo htmlspecialchars($book["selling_price"]); ?></td>
-
-        <td>
-            <?php
-                if ($book["stock_quantity"] > 0)
-                    echo "In Stock (" . $book["stock_quantity"] . ")";
-                else
-                    echo "Out of Stock";
-            ?>
-        </td>
-    </tr>
-
-<?php
-    }
-}
-
-?>
-
-</tbody>
-
+             </tbody>
         </table>
 
+       <p class="message">
+            Go Back to home page
+            <a href="homepage.php">Home Page</a>
+        </p>
+
         <p class="message">
-            <a href="../html/homepage.html">Back to Home</a>
+            Go Back to Log In or Sign Up page
+            <a href="../html/welcomepage.html">Log In Page</a>
         </p>
 
     </main>

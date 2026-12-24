@@ -1,7 +1,4 @@
 <?php
-// error_reporting(E_ALL);
-// ini_set('display_errors', 1);
-// ini_set('display_startup_errors', 1);
 $host = "localhost";
 $username = "root";
 $password = "";
@@ -217,12 +214,12 @@ $user = $result->fetch_assoc();
 
         <p class="message">
             Go Back to home page
-            <a href="../html/homepage.html">Home Page</a>
+            <a href="homepage.php">Home Page</a>
         </p>
 
         <p class="message">
-            Go Back to Log In page
-            <a href="../html/login.html">Log In Page</a>
+            Go Back to Log In or Sign Up page
+            <a href="../html/welcomepage.html">Log In Page</a>
         </p>
 
     </main>

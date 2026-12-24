@@ -30,7 +30,8 @@ try
         {
             session_start();
             $_SESSION["user_id"] = $user["user_id"];
-            header("location:edit_profile.php");
+            // header("location:edit_profile.php");
+            header("location:home_page.php");
             exit();
         }
     } 
