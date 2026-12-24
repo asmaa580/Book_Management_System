@@ -141,6 +141,7 @@ $author_result = $conn->query($author_sql);
 </head>
 <body>
 
+    <div class="form-container admin-form">
 
     <h1>Add a New Book</h1>
     <?php if ($error != "") { ?>
