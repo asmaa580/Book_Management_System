@@ -87,7 +87,7 @@ $user = $result->fetch_assoc();
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Account</title>
+    <title>Edit Profile</title>
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>

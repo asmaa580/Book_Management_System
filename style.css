@@ -204,3 +204,112 @@ body {
         gap: 10px;
     }
 }
+
+
+
+
+
+
+
+
+
+/* Books Search Page */
+.books-container {
+    width: 90%;
+    margin: 30px auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 6px;
+}
+
+.books-container h2 {
+    color: #002b45;
+}
+
+/* Search Form */
+.search-form {
+    background-color: #f5f6fa;
+    padding: 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.search-form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.search-form input,
+.search-form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Search Button */
+.search-form button {
+    background-color: #002b45;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.search-form button:hover {
+    background-color: #24617e;
+}
+
+/* Clear Button */
+.clear-button {
+    display: inline-block;
+    padding: 9px 20px;
+    margin-left: 8px;
+    background-color: #ddd;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+/* Results Table */
+.books-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+.books-container th,
+.books-container td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.books-container th {
+    background-color: #002b45;
+    color: white;
+}
+
+.books-container tr:hover {
+    background-color: #f5f6fa;
+}
+
+/* Small Screens */
+@media (max-width: 750px) {
+    .books-container {
+        width: 95%;
+        padding: 12px;
+        box-sizing: border-box;
+        overflow-x: auto;
+    }
+
+    .books-container table {
+        min-width: 750px;
+    }
+}
