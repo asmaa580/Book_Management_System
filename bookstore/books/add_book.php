@@ -141,6 +141,7 @@ $author_result = $conn->query($author_sql);
 </head>
 <body>
 
+
     <h1>Add a New Book</h1>
     <?php if ($error != "") { ?>
     <p style="color: red;"><?php echo $error; ?></p>
@@ -241,6 +242,6 @@ $author_result = $conn->query($author_sql);
         <button type="submit" name="add_book">Add Book</button>
 
     </form>
-
+</div>
 </body>
 </html>

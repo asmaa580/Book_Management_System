@@ -153,15 +153,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error != "") {
 <head>
     <meta charset="UTF-8">
     <title>Edit Book</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
 
-<div class="form-container">
-    <h2>Edit Book</h2>
+<div class="edit-book-form">
+        <h2>Edit Book</h2>
 <form method="POST">
-
-    <?php if ($error != "") { ?>
+    <a class="back-button" href="search_books.php">Back to Search</a>    <?php if ($error != "") { ?>
     <p style="color:red;"><?php echo $error; ?></p>
     <?php } ?>
 
@@ -174,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error != "") {
 
     <label>Title:</label>
     <input type="text" name="title"
-        value="<?php echo $book['title']; ?>" required>
+        value="<?php echo htmlspecialchars($book['title']); ?>"required>
     <br><br>
 
     <label>Publication Year:</label>
@@ -240,3 +239,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error != "") {
 
     <button type="submit" name="update_book">Update Book</button>
 </form>
+</div>
+</body>
+</html>

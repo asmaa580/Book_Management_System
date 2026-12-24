@@ -59,7 +59,6 @@ input, select {
     border: 1px solid #ccc;
     border-radius: 4px;
 }
-
 /* Buttons */
 button, .button {
     background-color: #243b55;
@@ -367,4 +366,92 @@ body {
     .home-buttons {
         flex-direction: column;
     }
+}
+/* Admin Book Forms */
+.admin-form {
+    width: 90%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.admin-form h1,
+.admin-form h2 {
+    text-align: center;
+    color: #243b55;
+}
+
+.admin-form input:not([type="checkbox"]):not([type="hidden"]),
+.admin-form select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-form input[type="checkbox"] {
+    width: auto;
+    margin: 0 6px 0 0;
+    padding: 0;
+}
+
+.admin-form button {
+    display: block;
+    margin: 15px auto;
+}
+/* Edit Book Page */
+.edit-book-form {
+    background-color: white;
+    width: 90%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    border-radius: 8px;
+}
+/* Search Results */
+.search-results {
+    width: 90%;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.search-results h2 {
+    text-align: center;
+    color: #243b55;
+}
+
+.book-result {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.book-result h3 {
+    color: #243b55;
+    margin-top: 0;
+}
+
+.book-result p {
+    margin: 8px 0;
+}
+
+.book-result input[type="hidden"] {
+    display: none;
+}
+.admin-form .cancel-button {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 10px 18px;
+    background-color: #ddd;
+    color: #333;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.admin-form .cancel-button:hover {
+    background-color: #ccc;
 }

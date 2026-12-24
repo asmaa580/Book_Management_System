@@ -73,10 +73,12 @@ $publisher_result = $conn->query($publisher_sql);
 <html>
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="../style.css">
     <title>Search Books</title>
 </head>
 <body>
 
+    <div class="form-container admin-form">
     <h1>Search Books</h1>
 
     <form action="search_books.php" method="POST">
@@ -143,38 +145,45 @@ $publisher_result = $conn->query($publisher_sql);
         <button type="submit">Search</button>
 
     </form>
+    </div>
 <?php if ($error != "") { ?>
 <p style="color: red;"><?php echo $error; ?></p>
 <?php } ?>
-<?php if ($result !== null) { ?>
+    <?php if ($result !== null) { ?>
 
+<div class="search-results">
     <h2>Search Results</h2>
-
     <?php if ($result->num_rows > 0) { ?>
-
         <?php while ($book = $result->fetch_assoc()) { ?>
+            <div class="book-result">
+                <h3><?php echo htmlspecialchars($book['title']); ?></h3>
 
-            <h3><?php echo htmlspecialchars($book['title']); ?></h3>
+                <p>ISBN: <?php echo htmlspecialchars($book['ISBN']); ?></p>
+                <p>Publication Year: <?php echo $book['publication_year']; ?></p>
+                <p>Selling Price: <?php echo $book['selling_price']; ?></p>
+                <p>Category: <?php echo htmlspecialchars($book['category']); ?></p>
+                <p>Authors: <?php echo htmlspecialchars($book['author_names'] ?? 'N/A'); ?></p>
+                <p>Publisher: <?php echo htmlspecialchars($book['publisher_name'] ?? 'N/A'); ?></p>
+                <p>Stock Quantity: <?php echo $book['stock_quantity']; ?></p>
 
-            <p>ISBN: <?php echo htmlspecialchars($book['ISBN']); ?></p>
-            <p>Publication Year: <?php echo $book['publication_year']; ?></p>
-            <p>Selling Price: <?php echo $book['selling_price']; ?></p>
-            <p>Category: <?php echo htmlspecialchars($book['category']); ?></p>
-            <p>Authors: <?php echo htmlspecialchars($book['author_names'] ?? 'N/A'); ?></p>
-            <p>Publisher: <?php echo htmlspecialchars($book['publisher_name'] ?? 'N/A'); ?></p>
-            <p>Stock Quantity: <?php echo $book['stock_quantity']; ?></p>
-            <?php if ($book['stock_quantity'] > 0) { ?>
-                <p style="color: green;">In Stock</p>
-            <?php } else { ?>
-                <p style="color: red;">Out of Stock</p>
-            <?php } ?>
+                <?php if ($book['stock_quantity'] > 0) { ?>
+                    <p style="color: green;">In Stock</p>
+                <?php } else { ?>
+                    <p style="color: red;">Out of Stock</p>
+                <?php } ?>
 
-            <hr>
+                <form action="edit_book.php" method="GET">
+                    <input type="hidden" name="isbn"
+                        value="<?php echo htmlspecialchars($book['ISBN']); ?>">
+
+                    <button type="submit">Edit Book</button>
+                </form>
+            </div>
         <?php } ?>
-        <?php } else { ?>
+    <?php } else { ?>
         <p>No books found.</p>
     <?php } ?>
+</div>
 <?php } ?>
-
 </body>
 </html>

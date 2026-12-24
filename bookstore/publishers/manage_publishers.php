@@ -131,47 +131,48 @@ $result = $conn->query($sql);
 
 <?php if ($show_form) { ?>
 
+<div class="form-container admin-form">
+
     <h2>
-    <?php
-    if ($publisher_id != "") {
-        echo "Edit Publisher";
-    } else {
-        echo "Add Publisher";
-    }
-    ?>
-</h2>
+        <?php echo $publisher_id != "" ? "Edit Publisher" : "Add Publisher"; ?>
+    </h2>
 
     <form action="manage_publishers.php" method="POST">
         <input type="hidden" name="publisher_id"
-       value="<?php echo htmlspecialchars($publisher_id); ?>">
+               value="<?php echo htmlspecialchars($publisher_id); ?>">
 
         <label for="name">Publisher Name:</label>
         <input type="text" id="name" name="name"
                value="<?php echo htmlspecialchars($name); ?>" required>
-        <br><br>
 
         <label for="address">Address:</label>
         <input type="text" id="address" name="address"
                value="<?php echo htmlspecialchars($address); ?>" required>
-        <br><br>
 
         <label for="telephone_number">Telephone Number:</label>
         <input type="tel" id="telephone_number" name="telephone_number"
                value="<?php echo htmlspecialchars($telephone_number); ?>" required>
-        <br><br>
+
+        <?php if ($error != "") { ?>
+            <p style="color: red;"><?php echo htmlspecialchars($error); ?></p>
+        <?php } ?>
 
         <?php if ($publisher_id != "") { ?>
-        <button type="submit" name="update_publisher">
-            Update Publisher
-        </button>
+            <button type="submit" name="update_publisher">
+                Update Publisher
+            </button>
         <?php } else { ?>
             <button type="submit" name="add_publisher">
                 Add Publisher
             </button>
         <?php } ?>
-        <a href="manage_publishers.php">Cancel</a>
-        </form>
-        <?php } ?>
+
+        <a class="cancel-button" href="manage_publishers.php">Cancel</a>
+    </form>
+
+</div>
+
+<?php } ?>
         <?php if ($error != "") { ?>
             <p style="color: red;"><?php echo htmlspecialchars($error); ?></p>
         <?php } ?>
