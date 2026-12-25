@@ -163,7 +163,7 @@ $total_price=$result2->fetch_assoc();
 <html>
 <head>
     <title>My Shopping Cart</title>
-    <link rel="stylesheet" href="../style1.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>

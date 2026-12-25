@@ -82,7 +82,7 @@ $user = $result->fetch_assoc();
 <html>
 <head>
     <title>Edit Profile</title>
-    <link rel="stylesheet" href="../style1.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 

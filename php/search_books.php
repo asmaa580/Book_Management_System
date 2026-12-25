@@ -71,7 +71,7 @@ $sql = "SELECT
 <html>
 <head>
     <title>Book Search</title>
-    <link rel="stylesheet" href="../style1.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>

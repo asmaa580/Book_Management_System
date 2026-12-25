@@ -8,7 +8,7 @@ $role = $_SESSION["role"];
 <html>
 <head>
     <title>Bookstore - Home</title>
-    <link rel="stylesheet" href="../style1.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
@@ -30,7 +30,7 @@ $role = $_SESSION["role"];
 
                 <a href="edit_profile.php">My Account</a>
                 <a href="cart.php">My Cart</a>
-                <a href="my_orders.php">My Orders</a>
+                <a href="../orders/order_history.php">My Orders</a>
 
             <?php } ?>
 
@@ -69,7 +69,7 @@ $role = $_SESSION["role"];
             <a href="search_books.php" class="button">Search Books</a>
             <a href="edit_profile.php" class="button">Edit My Account</a>
             <a href="cart.php" class="button">View My Cart</a>
-            <a href="my_orders.php" class="button">My Orders</a>
+            <a href="../orders/order_history.php" class="button">My Orders</a>
 
         <?php } ?>
 
