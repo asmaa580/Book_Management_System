@@ -164,7 +164,8 @@ $sql = "SELECT
                             <td>
                                 <form method="POST" action="cart.php" class="add_item">
                                     <?php if ($book["stock_quantity"] > 0) { ?>
-                                        <button type="submit" class="add-book-btn">Add Book</button>
+                                        <input type="hidden" name="isbn" value="<?php echo htmlspecialchars($book["ISBN"]); ?>">
+                                        <button name="addToCart" type="submit">Add To Cart</button>
                                     <?php } ?>
                                 </form>
                             </td>
@@ -179,12 +180,12 @@ $sql = "SELECT
 
        <p class="message">
             Go Back to home page
-            <a href="homepage.php">Home Page</a>
+            <a href="homepage.php">HomePage</a>
         </p>
 
         <p class="message">
             Log Out
-            <a href="logout.php">Log Out Page</a>
+            <a href="logout.php">LogOut </a>
         </p>
 
     </main>

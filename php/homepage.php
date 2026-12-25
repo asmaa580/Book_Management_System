@@ -18,8 +18,14 @@ $role = $_SESSION["role"];
         <h2>Online Bookstore</h2>
         <div>
             <a href="homepage.php">Home</a>
-            <a href="search_books.php">Search Books</a>
+            <?php if ($role == "admin") { ?>
+                <a href="../books/search_books.php">Search / Edit Books</a>
+            <?php } ?>
+            <?php if ($role == "customer") { ?>
+                <a href="search_books.php">Search Books</a>
+            <?php } ?>
 
+            
             <?php if ($role == "customer") { ?>
 
                 <a href="edit_profile.php">My Account</a>
@@ -30,8 +36,8 @@ $role = $_SESSION["role"];
 
             <?php if ($role == "admin") { ?>
 
-                <a href="add_book.php">Add Book</a>
-                <a href="modify_book.php">Modify Books</a>
+                <a href="../books/add_book.php">Add Book</a>
+                <a href="../publishers/manage_publishers.php">Manage Publishers</a>
                 <a href="confirm_orders.php">Confirm Orders</a>
                 <a href="reports.php">Reports</a>
 
@@ -72,9 +78,9 @@ $role = $_SESSION["role"];
 
             <h2>Administration</h2>
 
-            <a href="search_books.php" class="button">Search Books</a>
-            <a href="add_book.php" class="button">Add New Book</a>
-            <a href="modify_book.php" class="button">Modify Books</a>
+            <a href="../books/search_books.php" class="button">Search / Edit Books</a>
+            <a href="../books/add_book.php" class="button">Add New Book</a>
+            <a href="../publishers/manage_publishers.php" class="button">Manage Publishers</a>
             <a href="confirm_orders.php" class="button">Confirm Publisher Orders</a>
             <a href="reports.php" class="button">System Reports</a>
 
