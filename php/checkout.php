@@ -4,13 +4,13 @@ session_start();
 require_once "../db.php";
 
 // Make sure the customer is logged in.
-// if (!isset($_SESSION['user_id'])) {
-//     header("Location: ../customers/login.php");
-//     exit;
-// }
 if (!isset($_SESSION['user_id'])) {
-    $_SESSION['user_id'] = 1;
+    header("Location: login.php");
+    exit;
 }
+// if (!isset($_SESSION['user_id'])) {
+//     $_SESSION['user_id'] = 1;
+// }
 
 $user_id = $_SESSION['user_id'];
 
@@ -58,7 +58,7 @@ $stmt->close();
 <?php if (empty($items)): ?>
 
     <p>Your cart is empty.</p>
-    <a href="../customers/cart.php">Return to cart</a>//link to return to the cart page
+    <a href="cart.php">Return to cart</a>//link to return to the cart page
 
 <?php else: ?>
 
@@ -99,7 +99,7 @@ $stmt->close();
     </ul>
 
     <p>Please update your cart before proceeding.</p>
-<a href="../customers/cart.php">Return to Cart</a>
+<a href="cart.php">Return to Cart</a>
 
 <?php else: ?>
 

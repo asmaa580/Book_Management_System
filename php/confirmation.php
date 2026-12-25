@@ -4,7 +4,7 @@ session_start();
 require_once "../db.php";
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../customers/login.php");
+    header("Location: login.php");
     exit;
 }
 
@@ -217,7 +217,7 @@ try {
     <p>Order ID: <?= (int)$order_id ?></p>
 
     <a href="order_history.php">View My Orders</a>
-    <a href="../customers/books.php">Continue Shopping</a>
+    <a href="books.php">Continue Shopping</a>
 
 <?php endif; ?>
 
