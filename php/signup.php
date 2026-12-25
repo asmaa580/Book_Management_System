@@ -19,6 +19,14 @@ try
     {
         if ($stmt->execute())
         {
+            $user_id = $conn->insert_id;
+            $sql = "SELECT * FROM Users WHERE user_id = ?";
+            $stmt2 = $conn->prepare($sql);
+            $stmt2->bind_param("i", $user_id);
+            $stmt2->execute();
+            $result = $stmt2->get_result();
+            $user = $result->fetch_assoc();
+
             session_start();
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["username"] = $user["username"];
