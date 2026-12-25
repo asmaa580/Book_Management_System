@@ -4,7 +4,7 @@ session_start();
 require_once "../db.php";
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
+    header("Location: ../customers/login.php");
     exit;
 }
 
@@ -64,6 +64,6 @@ $result = $stmt->get_result();
 <?php endif; ?>
 
 <?php $stmt->close(); ?>
-<a href="homepage.php" class="button">Back to Homepage</a>
+
 </body>
 </html>
