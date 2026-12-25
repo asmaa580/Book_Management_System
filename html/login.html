@@ -11,6 +11,21 @@
     <div class="form-container">
 
         <h2>Log in</h2>
+        
+        <p id="error-message" class="error-message"></p>
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const error = params.get("error");
+
+            const errorMessage = document.getElementById("error-message");
+
+            if (error === "incorrect_password") {
+                errorMessage.textContent = "Incorrect password!";
+            }
+            else if (error === "username_not_found") {
+                errorMessage.textContent = "Username does not exist!";
+            }
+        </script>
 
         <form action="../php/login.php" method="POST">
 

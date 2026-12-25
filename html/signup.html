@@ -12,6 +12,21 @@
 
         <h2>Create Account</h2>
 
+        <p id="error-message" class="error-message"></p>
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const error = params.get("error");
+
+            const errorMessage = document.getElementById("error-message");
+
+            if (error === "duplicate") {
+                errorMessage.textContent = "This email or username already exists!";
+            }
+            else if (error === "database") {
+                errorMessage.textContent = "A database error occurred. Please try again.";
+            }
+        </script>
+
         <form action="../php/signup.php" method="POST">
 
             <label>Username</label>

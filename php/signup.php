@@ -35,15 +35,17 @@ try
             exit();
         }
     } 
-catch (mysqli_sql_exception $e) 
-    {
+catch (mysqli_sql_exception $e) {
 
-        if ($e->getCode() == 1062) 
-            echo "This email or username already exists!";
-        else 
-            echo "Database error: " . $e->getMessage();
+    if ($e->getCode() == 1062) {
+        header("Location: ../html/signup.html?error=duplicate");
+        exit();
     }
-
+    else {
+        header("Location: ../html/signup.html?error=database");
+        exit();
+    }
+}
 $stmt->close();
 $conn->close();
 ?>

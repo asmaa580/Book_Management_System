@@ -8,8 +8,6 @@ if ($conn->connect_error)
     die("Connection failed: " . $conn->connect_error);
 $conn->set_charset("utf8mb4");// Set character encoding
 
-
-
 $username=$_POST["username"];
 $password=$_POST["password"];
 
@@ -35,10 +33,18 @@ if($result->num_rows==1)
         exit();
     }
     else
-        echo "Incorrect Password";
+    {
+        header("Location: ../html/login.html?error=incorrect_password");
+        exit();
     }
-else 
-    echo "Username does not exist!";
+    }
+
+else
+    {
+        header("Location: ../html/login.html?error=username_not_found");
+        exit();
+    }
+
 
 $stmt->close();
 $conn->close();
