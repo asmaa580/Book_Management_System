@@ -1,17 +1,12 @@
 <?php
-session_start();
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "Bookstore";
-$conn = new mysqli($host, $username, $password, $database);
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-$conn->set_charset("utf8mb4");
+require_once "../db.php";
 
-// Get the logged-in user's ID
+session_start();
 $user_id = $_SESSION["user_id"];
+if (!isset($user_id)){
+    header("Location: ../php/login.html");
+    exit;
+}
 
 if ($user_id !== null) {
 

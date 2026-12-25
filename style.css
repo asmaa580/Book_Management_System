@@ -418,15 +418,9 @@ body {
         min-width: 650px;
     }
 }
-
-.form-container .error-message {
+.error {
     color: red;
     background-color: #ffe6e6;
-    padding: 10px;
+    padding: 12px;
     border-radius: 5px;
-    text-align: center;
-}
-
-.form-container .error-message:empty {
-    display: none;
 }

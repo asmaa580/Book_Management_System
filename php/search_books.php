@@ -1,16 +1,12 @@
 <?php
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "Bookstore";
-$conn = new mysqli($host, $username, $password, $database);
-if ($conn->connect_error) 
-    die("Connection failed: " . $conn->connect_error);
-$conn->set_charset("utf8mb4");// Set character encoding
-
+require_once "../db.php";
 
 session_start();
 $user_id=$_SESSION["user_id"];
+if (!isset($user_id)){
+    header("Location: ../php/login.html");
+    exit;
+}
 
 //?? "" means: if the GET parameter doesn't exist, use an empty string.
 $ISBN = $_GET["isbn"] ?? "";
@@ -75,7 +71,7 @@ $sql = "SELECT
 <html>
 <head>
     <title>Book Search</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style1.css">
 </head>
 
 <body>

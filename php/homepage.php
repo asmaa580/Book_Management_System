@@ -8,7 +8,7 @@ $role = $_SESSION["role"];
 <html>
 <head>
     <title>Bookstore - Home</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style1.css">
 </head>
 
 <body>

@@ -1,15 +1,13 @@
 <?php
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "Bookstore";
-$conn = new mysqli($host, $username, $password, $database);
-if ($conn->connect_error) 
-    die("Connection failed: " . $conn->connect_error);
-$conn->set_charset("utf8mb4");// Set character encoding
+require_once "../db.php";
 
 session_start();
 $user_id=$_SESSION["user_id"];
+
+if (!isset($user_id)){
+    header("Location: ../php/login.html");
+    exit;
+}
 
 if (isset($_POST["addToCart"])) {
     $isbn = $_POST["isbn"];
@@ -165,7 +163,7 @@ $total_price=$result2->fetch_assoc();
 <html>
 <head>
     <title>My Shopping Cart</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style1.css">
 </head>
 
 <body>
@@ -226,14 +224,14 @@ $total_price=$result2->fetch_assoc();
         <!-- Cart Total -->
         <div class="cart-total"> 
             <h2>Total price:</h2> 
-            <?php if ($total_price["total"]?? 0) { ?> 
+            <?php if ($total_price["total"]==0) { ?> 
                 <h3>0</h3> 
             <?php } else { ?> 
                 <h3><?php echo htmlspecialchars($total_price["total"]); ?></h3> 
             <?php } ?>
             <a href="search_books.php" class="button">Continue Searching</a> 
             <br> 
-            <a href="checkout.php" class="button">Checkout</a> 
+            <a href="../orders/checkout.php" class="button">Checkout</a> 
         </div>
 
     </div>
