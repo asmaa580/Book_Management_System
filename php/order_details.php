@@ -49,7 +49,7 @@ $items = $stmt->get_result();
 <html>
 <head>
     <title>Order Details</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 

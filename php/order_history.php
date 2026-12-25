@@ -26,7 +26,7 @@ $result = $stmt->get_result();
 <html>
 <head>
     <title>My Orders</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
@@ -64,6 +64,6 @@ $result = $stmt->get_result();
 <?php endif; ?>
 
 <?php $stmt->close(); ?>
-
+<a href="homepage.php" class="button">Back to Homepage</a>
 </body>
 </html>

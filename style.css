@@ -418,3 +418,9 @@ body {
         min-width: 650px;
     }
 }
+.error {
+    color: red;
+    background-color: #ffe6e6;
+    padding: 12px;
+    border-radius: 5px;
+}

@@ -195,7 +195,7 @@ try {
 <html>
 <head>
     <title>Order Confirmation</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 

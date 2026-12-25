@@ -49,7 +49,7 @@ $stmt->close();
 <html>
 <head>
     <title>Checkout</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
