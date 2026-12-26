@@ -9,12 +9,14 @@ $last_name=$_POST["last_name"];
 $email=$_POST["email"];
 $phone_number=$_POST["phone_number"];
 $shipping_address=$_POST["shipping_address"];
+$role=$_POST["role"];
+
 
 $hashed_password = password_hash($passwords,PASSWORD_DEFAULT);
 
-$sql="INSERT INTO Users (username,email,`password`,first_name,last_name,phone_number,shipping_address) VALUES (?,?,?,?,?,?,?)";
+$sql="INSERT INTO Users (username,email,`password`,first_name,last_name,phone_number,shipping_address,role) VALUES (?,?,?,?,?,?,?,?)";
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("sssssss",$username,$email,$hashed_password,$first_name,$last_name,$phone_number,$shipping_address);
+$stmt->bind_param("ssssssss",$username,$email,$hashed_password,$first_name,$last_name,$phone_number,$shipping_address,$role);
 try 
     {
         if ($stmt->execute())
