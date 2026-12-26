@@ -123,7 +123,6 @@ $authors = [];
 }catch (Exception $e) {
 
         $conn->rollback();
-
         $error = "Error adding book: " . $e->getMessage();
     }
 }
@@ -172,7 +171,7 @@ $author_result = $conn->query($author_sql);
         <label for="selling_price">Selling Price:</label>
         <input type="number" id="selling_price"
                name="selling_price" 
-               min="0" step="0.01" value="<?php echo htmlspecialchars($selling_price); ?>"
+               min="0.01" step="0.01" value="<?php echo htmlspecialchars($selling_price); ?>"
                required>
         <br><br>
 

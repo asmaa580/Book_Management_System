@@ -59,7 +59,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_publisher'])) {
 
         $stmt->bind_param("sss", $name, $address, $telephone_number);
         $stmt->execute();
-
         header("Location: manage_publishers.php");
         exit();
     }
@@ -88,7 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_publisher'])) 
 
         $stmt->bind_param("sssi", $name, $address, $telephone_number, $publisher_id);
         $stmt->execute();
-
         header("Location: manage_publishers.php");
         exit();
     }
@@ -109,7 +107,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_publisher'])) 
         $stmt = $conn->prepare("DELETE FROM Publishers WHERE publisher_id = ?");
         $stmt->bind_param("i", $publisher_id);
         $stmt->execute();
-
         header("Location: manage_publishers.php");
         exit();
     }
