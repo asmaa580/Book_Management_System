@@ -64,7 +64,7 @@ $result = $stmt->get_result();
 <?php endif; ?>
 
 <?php $stmt->close(); ?>
-<a href="..php/homepage.php" class="button">Back to Homepage</a>
+<a href="../php/homepage.php" class="button">Back to Homepage</a>
 
 </body>
 </html>

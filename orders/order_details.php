@@ -68,7 +68,7 @@ $items = $stmt->get_result();
 
 <p><strong>Card:</strong>
     <?php if ($order['card_last_four'] !== null): ?>
-        **** **** **** <?= htmlspecialchars($order['card_last_four']) ?>
+        **** <?= htmlspecialchars($order['card_last_four']) ?>
     <?php else: ?>
         Not available
     <?php endif; ?>

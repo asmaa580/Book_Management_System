@@ -217,7 +217,7 @@ try {
     <p>Order ID: <?= (int)$order_id ?></p>
 
     <a href="order_history.php">View My Orders</a>
-    <a href="../php/search_book.php">Continue Shopping</a>
+    <a href="../php/homepage.php">Back to Homepage</a>
 
 <?php endif; ?>
 

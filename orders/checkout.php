@@ -58,7 +58,7 @@ $stmt->close();
 <?php if (empty($items)): ?>
 
     <p>Your cart is empty.</p>
-    <a href="../php/cart.php">Return to cart</a>//link to return to the cart page
+    <a href="../php/cart.php">Return to cart</a>
 
 <?php else: ?>
 
