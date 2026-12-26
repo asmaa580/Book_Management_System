@@ -8,18 +8,18 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-$user_id = $_SESSION['user_id'];
+$user_id=$_SESSION['user_id'];
 
-$sql = "SELECT order_id, order_date, total_amount
-        FROM Customer_Orders
-        WHERE user_id = ?
-        ORDER BY order_date DESC";
+$sql="SELECT order_id,order_date,total_amount
+      FROM Customer_Orders
+      WHERE user_id=?
+      ORDER BY order_date DESC";
 
-$stmt = $conn->prepare($sql);
+$stmt=$conn->prepare($sql);
 $stmt->bind_param("i", $user_id);
 $stmt->execute();
 
-$result = $stmt->get_result();
+$result=$stmt->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -46,7 +46,7 @@ $result = $stmt->get_result();
             <th>Details</th>
         </tr>
 
-        <?php while ($order = $result->fetch_assoc()): ?>
+        <?php while ($order=$result->fetch_assoc()): ?>
             <tr>
                 <td><?= (int)$order['order_id'] ?></td>
                 <td><?= htmlspecialchars($order['order_date']) ?></td>

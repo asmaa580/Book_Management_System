@@ -11,38 +11,38 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 $order_id = filter_input(INPUT_GET, 'order_id', FILTER_VALIDATE_INT);
 
-if (!$order_id) {
+if (!$order_id){
     die("Invalid order ID.");
 }
 
-// Retrieve the order and its payment information only if it belongs to this customer.
+//retrieve the order and its payment information only if it belongs to this customer
 $sql = "SELECT co.order_id, co.order_date, co.total_amount,p.payment_status, p.card_last_four
         FROM Customer_Orders co
         LEFT JOIN Payments p ON co.order_id = p.order_id
-        WHERE co.order_id = ? AND co.user_id = ?";
+        WHERE co.order_id=? AND co.user_id=?";
 
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("ii", $order_id, $user_id);
+$stmt=$conn->prepare($sql);
+$stmt->bind_param("ii",$order_id,$user_id);
 $stmt->execute();
 
-$order = $stmt->get_result()->fetch_assoc();
+$order=$stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-if (!$order) {
+if (!$order){
     die("Order not found.");
 }
 
-// Retrieve the books included in this order.
-$sql = "SELECT oi.ISBN, b.title, oi.quantity,oi.unit_price,(oi.quantity * oi.unit_price) AS subtotal
+//retrieve the books included in this order
+$sql = "SELECT oi.ISBN, b.title, oi.quantity,oi.unit_price,(oi.quantity*oi.unit_price) AS subtotal
         FROM Order_Items oi
-        JOIN Books b ON oi.ISBN = b.ISBN
-        WHERE oi.order_id = ?";
+        JOIN Books b ON oi.ISBN=b.ISBN
+        WHERE oi.order_id=?";
 
-$stmt = $conn->prepare($sql);
+$stmt=$conn->prepare($sql);
 $stmt->bind_param("i", $order_id);
 $stmt->execute();
 
-$items = $stmt->get_result();
+$items=$stmt->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -67,7 +67,7 @@ $items = $stmt->get_result();
 </p>
 
 <p><strong>Card:</strong>
-    <?php if ($order['card_last_four'] !== null): ?>
+    <?php if ($order['card_last_four']!==null): ?>
         **** <?= htmlspecialchars($order['card_last_four']) ?>
     <?php else: ?>
         Not available
