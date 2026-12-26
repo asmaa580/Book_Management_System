@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-require_once "../db.php";
+require_once __DIR__ . '/../db.php';
 
 // Make sure the customer is logged in.
 if (!isset($_SESSION['user_id'])) {
