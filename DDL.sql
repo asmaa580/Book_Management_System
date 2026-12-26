@@ -85,3 +85,16 @@ CREATE TABLE Payments(
     card_last_four CHAR(4) NOT NULL,
     FOREIGN KEY (order_id) REFERENCES Customer_Orders(order_id) 
 );
+
+CREATE TABLE Publisher_Orders (
+    publisher_order_id INT AUTO_INCREMENT PRIMARY KEY,
+    publisher_id INT NOT NULL,
+    ISBN VARCHAR(20) NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    status VARCHAR(20) NOT NULL DEFAULT 'Pending'
+        CHECK (status IN ('Pending', 'Confirmed', 'Cancelled')),
+    order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (publisher_id) REFERENCES Publishers(publisher_id),
+    FOREIGN KEY (ISBN) REFERENCES Books(ISBN)
+);

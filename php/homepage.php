@@ -39,7 +39,9 @@ $role = $_SESSION["role"];
                 <a href="../books/add_book.php">Add Book</a>
                 <a href="../publishers/manage_publishers.php">Manage Publishers</a>
                 <a href="confirm_orders.php">Confirm Orders</a>
-                <a href="reports.php">Reports</a>
+                <a href="../reports/reports.php">Reports</a><a href="../reports/reports.php">Reports</a>
+                <a href="../inventory/stock.php">Stock Management</a>
+                <a href="../inventory/publisher_orders.php">Publisher Orders</a>
 
             <?php } ?>
 
@@ -83,6 +85,8 @@ $role = $_SESSION["role"];
             <a href="../publishers/manage_publishers.php" class="button">Manage Publishers</a>
             <a href="confirm_orders.php" class="button">Confirm Publisher Orders</a>
             <a href="reports.php" class="button">System Reports</a>
+            <a href="../inventory/stock.php" class="button">Stock Management</a>
+            <a href="../inventory/publisher_orders.php" class="button">Publisher Orders</a>
 
         <?php } ?>
 
