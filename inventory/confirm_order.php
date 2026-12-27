@@ -5,6 +5,11 @@ function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    exit('Access denied');
+}
+
 $message = '';
 $success = false;
 

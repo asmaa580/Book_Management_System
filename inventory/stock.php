@@ -1,6 +1,12 @@
 <?php
 require_once __DIR__ . '/../db.php';
 
+
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    exit('Access denied');
+}
+
 function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
@@ -37,6 +43,7 @@ if (!$result) {
 </head>
 <body>
     <nav>
+        <a href="../php/homepage.php">Return to Home</a>
         <a href="stock.php">Stock</a>
         <a href="publisher_orders.php">Publisher Orders</a>
         <a href="../reports/reports.php">Reports</a>

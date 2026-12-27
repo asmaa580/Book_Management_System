@@ -5,6 +5,12 @@ function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
+
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    exit('Access denied');
+}
+
 $startDate = $_GET['start_date'] ?? date('Y-m-01');
 $endDate = $_GET['end_date'] ?? date('Y-m-d');
 
@@ -114,6 +120,7 @@ if (!$topCustomers || !$topBooks || !$replenishmentCounts || !$pendingOrders) {
 </head>
 <body>
     <nav>
+        <a href="../php/homepage.php">Return to Home</a>
         <a href="../inventory/stock.php">Stock</a>
         <a href="../inventory/publisher_orders.php">Publisher Orders</a>
         <a href="reports.php">Reports</a>
