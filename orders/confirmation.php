@@ -49,9 +49,7 @@ function validExpiryDate($expiry) {// validate expiry date in MM/YY format
     [$month, $year] = explode('/',$expiry);//splits the expiry date at /
     $year=2000+(int)$year;
 
-    
     $lastDay=mktime(23,59,59,(int)$month+1,0,$year);//card is valid through the end of its expiry month
-
     return $lastDay>=time();
 }
 $error=null;
@@ -66,12 +64,11 @@ if(!$error){
 try {
     $conn->begin_transaction();
     // lock the customer's cart items and book rows while processing.
-    $sql = "SELECT c.cart_id, b.ISBN, b.title, b.selling_price,b.stock_quantity, ci.quantity
-            FROM Carts c
-            JOIN Cart_Items ci ON c.cart_id = ci.cart_id
-            JOIN Books b ON ci.ISBN = b.ISBN
-            WHERE c.user_id = ?
-            FOR UPDATE";//it locks the selected database rows until the transaction finishes
+    $sql="SELECT Carts.cart_id,Books.ISBN,Books.title, Books.selling_price, Books.stock_quantity, Cart_Items.quantity
+            FROM Carts JOIN Cart_Items ON Carts.cart_id=Cart_Items.cart_id JOIN Books ON Cart_Items.ISBN=Books.ISBN
+            WHERE Carts.user_id=?
+            FOR UPDATE";//locks the selected database rows until the transaction 
+
     $stmt=$conn->prepare($sql);
     $stmt->bind_param("i", $user_id);
     $stmt->execute();
@@ -95,8 +92,7 @@ try {
     }
 
     //create the order
-    $sql = "INSERT INTO Customer_Orders (user_id,total_amount)
-            VALUES (?, ?)";
+    $sql="INSERT INTO Customer_Orders (user_id,total_amount) VALUES (?, ?)";
 
     $stmt=$conn->prepare($sql);
     $stmt->bind_param("id",$user_id, $total);
@@ -107,17 +103,14 @@ try {
 
     //insert each book into Order_Items and deduct its stock.
     foreach ($items as $item) {
-        $sql = "INSERT INTO Order_Items(order_id,ISBN,quantity,unit_price)
-                VALUES (?,?,?,?)";
+        $sql="INSERT INTO Order_Items(order_id,ISBN,quantity,unit_price) VALUES (?,?,?,?)";
 
         $stmt=$conn->prepare($sql);
         $stmt->bind_param("isid",$order_id,$item['ISBN'], $item['quantity'], $item['selling_price']);
         $stmt->execute();
         $stmt->close();
 
-        $sql = "UPDATE Books
-                SET stock_quantity=stock_quantity-?
-                WHERE ISBN=? AND stock_quantity>=?";
+        $sql="UPDATE Books SET stock_quantity=stock_quantity-? WHERE ISBN=? AND stock_quantity>=?";
 
         $stmt=$conn->prepare($sql);
         $stmt->bind_param("isi",$item['quantity'],$item['ISBN'], $item['quantity']);
@@ -143,10 +136,9 @@ try {
 
 
     //clear the customer's cart only after all order operations succeed
-    $sql = "DELETE ci
-            FROM Cart_Items ci
-            JOIN Carts c ON ci.cart_id = c.cart_id
-            WHERE c.user_id = ?";
+    $sql="DELETE Cart_Items
+            FROM Cart_Items JOIN Carts ON Cart_Items.cart_id=Carts.cart_id
+            WHERE Carts.user_id=?";
 
     $stmt=$conn->prepare($sql);
     $stmt->bind_param("i", $user_id);

@@ -16,10 +16,9 @@ if (!$order_id){
 }
 
 //retrieve the order and its payment information only if it belongs to this customer
-$sql = "SELECT co.order_id, co.order_date, co.total_amount,p.payment_status, p.card_last_four
-        FROM Customer_Orders co
-        LEFT JOIN Payments p ON co.order_id = p.order_id
-        WHERE co.order_id=? AND co.user_id=?";
+$sql="SELECT Customer_Orders.order_id, Customer_Orders.order_date, Customer_Orders.total_amount, Payments.payment_status, Payments.card_last_four
+        FROM Customer_Orders JOIN Payments ON Customer_Orders.order_id=Payments.order_id
+        WHERE Customer_Orders.order_id=? AND Customer_Orders.user_id=?";
 
 $stmt=$conn->prepare($sql);
 $stmt->bind_param("ii",$order_id,$user_id);
@@ -33,10 +32,9 @@ if (!$order){
 }
 
 //retrieve the books included in this order
-$sql = "SELECT oi.ISBN, b.title, oi.quantity,oi.unit_price,(oi.quantity*oi.unit_price) AS subtotal
-        FROM Order_Items oi
-        JOIN Books b ON oi.ISBN=b.ISBN
-        WHERE oi.order_id=?";
+$sql = "SELECT Order_Items.ISBN, Books.title, Order_Items.quantity, Order_Items.unit_price, (Order_Items.quantity * Order_Items.unit_price) AS subtotal
+        FROM Order_Items JOIN Books ON Order_Items.ISBN = Books.ISBN
+        WHERE Order_Items.order_id=?";
 
 $stmt=$conn->prepare($sql);
 $stmt->bind_param("i", $order_id);

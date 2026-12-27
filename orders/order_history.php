@@ -10,10 +10,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id=$_SESSION['user_id'];
 
-$sql="SELECT order_id,order_date,total_amount
-      FROM Customer_Orders
-      WHERE user_id=?
-      ORDER BY order_date DESC";
+$sql="SELECT order_id,order_date,total_amount FROM Customer_Orders WHERE user_id=? ORDER BY order_date DESC";
 
 $stmt=$conn->prepare($sql);
 $stmt->bind_param("i", $user_id);

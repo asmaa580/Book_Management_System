@@ -15,11 +15,9 @@ if (!isset($_SESSION['user_id'])) {
 $user_id=$_SESSION['user_id'];
 
 //retrieve this customer's cart items and current book prices
-$sql="SELECT b.ISBN, b.title, b.selling_price,b.stock_quantity, ci.quantity
-        FROM Carts c
-        JOIN Cart_Items ci ON c.cart_id = ci.cart_id
-        JOIN Books b ON ci.ISBN = b.ISBN
-        WHERE c.user_id = ?";
+$sql="SELECT Books.ISBN, Books.title, Books.selling_price, Books.stock_quantity, Cart_Items.quantity
+        FROM Carts JOIN Cart_Items ON Carts.cart_id = Cart_Items.cart_id JOIN Books ON Cart_Items.ISBN = Books.ISBN
+        WHERE Carts.user_id = ?";
 
 $stmt=$conn->prepare($sql);
 $stmt->bind_param("i", $user_id);
