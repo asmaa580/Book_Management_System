@@ -9,8 +9,8 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = $_SESSION['user_id'];
-$order_id=$_POST['order_id'];
-if (!$order_id){
+$order_id = filter_input(INPUT_POST, 'order_id', FILTER_VALIDATE_INT);
+if ($order_id===false||$order_id===null||$order_id<=0) {
     die("Invalid order ID.");
 }
 
