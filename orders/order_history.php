@@ -49,9 +49,10 @@ $result=$stmt->get_result();
                 <td><?= htmlspecialchars($order['order_date']) ?></td>
                 <td><?= number_format($order['total_amount'], 2) ?></td>
                 <td>
-                    <a href="order_details.php?order_id=<?= (int)$order['order_id'] ?>">
-                        View Details
-                    </a>
+                    <form action="order_details.php" method="POST">
+                    <input type="hidden" name="order_id" value="<?= (int)$order['order_id'] ?>">
+                    <button type="submit">View Details</button>
+                    </form>
                 </td>
             </tr>
         <?php endwhile; ?>
