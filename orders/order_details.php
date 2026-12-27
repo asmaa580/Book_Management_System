@@ -9,8 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = $_SESSION['user_id'];
-$order_id = filter_input(INPUT_GET, 'order_id', FILTER_VALIDATE_INT);
-
+$order_id=$_POST['order_id'];
 if (!$order_id){
     die("Invalid order ID.");
 }
@@ -61,15 +60,11 @@ $items=$stmt->get_result();
 <h2>Payment Information</h2>
 
 <p><strong>Payment Status:</strong>
-    <?= htmlspecialchars($order['payment_status'] ?? 'Unavailable') ?>
+    <?= htmlspecialchars($order['payment_status'] ) ?>
 </p>
 
 <p><strong>Card:</strong>
-    <?php if ($order['card_last_four']!==null): ?>
-        **** <?= htmlspecialchars($order['card_last_four']) ?>
-    <?php else: ?>
-        Not available
-    <?php endif; ?>
+    **** <?= htmlspecialchars($order['card_last_four']) ?>
 </p>
 <h2>Books in this Order</h2>
 
