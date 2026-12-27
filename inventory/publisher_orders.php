@@ -5,6 +5,11 @@ function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    exit('Access denied');
+}
+
 $sql = "SELECT po.publisher_order_id, po.ISBN, b.title,
                po.publisher_id, p.name AS publisher_name,
                po.quantity, po.status, po.order_date
@@ -38,6 +43,7 @@ if (!$result) {
 </head>
 <body>
     <nav>
+        <a href="../php/homepage.php">Return to Home</a>
         <a href="stock.php">Stock</a>
         <a href="publisher_orders.php">Publisher Orders</a>
         <a href="../reports/reports.php">Reports</a>
