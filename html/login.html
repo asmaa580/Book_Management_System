@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bookstore -Log in</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h2>Log in</h2>
+        
+        <p id="error-message" class="error-message"></p>
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const error = params.get("error");
+
+            const errorMessage = document.getElementById("error-message");
+
+            if (error === "incorrect_password") {
+                errorMessage.textContent = "Incorrect password!";
+            }
+            else if (error === "username_not_found") {
+                errorMessage.textContent = "Username does not exist!";
+            }
+        </script>
+
+        <form action="../php/login.php" method="POST">
+
+           <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+            <button type="submit"> Log In </button>
+        </form>
+
+        <p class="message">
+            Dont have an account?
+            <a href="signup.html">Sign Up</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
